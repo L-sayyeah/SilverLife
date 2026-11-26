@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+evals/tool-discovery/reports/
+evals/runtime-reliability/reports/
+evals/tool-policy-safety/reports/
+evals/workflow-memory/reports/
+evals/context-injection/reports/
+evals/observability/reports/
+evals/release/reports/
+evals/core-services/reports/
+evals/intent-routing/reports/
+evals/answer-quality/reports/
+evals/harness-ablation/reports/
+artifacts/
+logs/
+pnpm-lock.yaml 
+# Saved reference pages supplied for architecture review
+Harness*.html
+Harness*_files/

@@ -1,0 +1,535 @@
+{
+  "version": 1,
+  "expected": [
+    {
+      "id": "W01",
+      "required": [
+        {
+          "anyOf": ["maps_weather"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_weather"],
+      "before": [],
+      "finalPattern": "天气|气温|预报"
+    },
+    {
+      "id": "W02",
+      "required": [
+        {
+          "anyOf": ["maps_weather"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_weather"],
+      "before": [],
+      "finalPattern": "天气|气温|预报"
+    },
+    {
+      "id": "W03",
+      "required": [
+        {
+          "anyOf": ["maps_weather"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_weather"],
+      "before": [],
+      "finalPattern": "天气|气温|预报"
+    },
+    {
+      "id": "IP01",
+      "required": [
+        {
+          "anyOf": ["maps_ip_location"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_ip_location"],
+      "before": [],
+      "finalPattern": "城市|位置|所在"
+    },
+    {
+      "id": "IP02",
+      "required": [
+        {
+          "anyOf": ["maps_ip_location"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_ip_location"],
+      "before": [],
+      "finalPattern": "城市|位置|所在"
+    },
+    {
+      "id": "G01",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search"],
+      "before": [],
+      "finalPattern": "坐标|经纬度|位置"
+    },
+    {
+      "id": "G02",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search"],
+      "before": [],
+      "finalPattern": "坐标|经纬度|位置"
+    },
+    {
+      "id": "P01",
+      "required": [
+        {
+          "anyOf": ["maps_text_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_text_search"],
+      "before": [],
+      "finalPattern": "地点|POI|位置|搜索"
+    },
+    {
+      "id": "P02",
+      "required": [
+        {
+          "anyOf": ["maps_text_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_text_search"],
+      "before": [],
+      "finalPattern": "地点|POI|位置|搜索"
+    },
+    {
+      "id": "R01",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 2,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_walking"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search", "maps_direction_walking"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_direction_walking"
+        }
+      ],
+      "finalPattern": "步行|走路"
+    },
+    {
+      "id": "R02",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 2,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_walking"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search", "maps_direction_walking"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_direction_walking"
+        }
+      ],
+      "finalPattern": "步行|走路"
+    },
+    {
+      "id": "R03",
+      "required": [
+        {
+          "anyOf": ["maps_direction_walking"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_direction_walking"],
+      "before": [],
+      "finalPattern": "步行|走路"
+    },
+    {
+      "id": "R04",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 2,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_bicycling"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search", "maps_direction_bicycling"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_direction_bicycling"
+        }
+      ],
+      "finalPattern": "骑行|自行车"
+    },
+    {
+      "id": "R05",
+      "required": [
+        {
+          "anyOf": ["maps_direction_bicycling"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_direction_bicycling"],
+      "before": [],
+      "finalPattern": "骑行|自行车"
+    },
+    {
+      "id": "R06",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 2,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_driving"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search", "maps_direction_driving"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_direction_driving"
+        }
+      ],
+      "finalPattern": "驾车|开车"
+    },
+    {
+      "id": "R07",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 2,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_transit_integrated"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search", "maps_direction_transit_integrated"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_direction_transit_integrated"
+        }
+      ],
+      "finalPattern": "公交|地铁"
+    },
+    {
+      "id": "R08",
+      "required": [
+        {
+          "anyOf": ["maps_direction_transit_integrated"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_direction_transit_integrated"],
+      "before": [],
+      "finalPattern": "公交|地铁"
+    },
+    {
+      "id": "A01",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_around_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search", "maps_around_search"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_around_search"
+        }
+      ],
+      "finalPattern": "医院|周边|附近"
+    },
+    {
+      "id": "A02",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_around_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search", "maps_around_search"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_around_search"
+        }
+      ],
+      "finalPattern": "医院|周边|附近"
+    },
+    {
+      "id": "C01",
+      "required": [
+        {
+          "anyOf": ["maps_weather"],
+          "minCalls": 1,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 2,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_walking"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_weather", "maps_geo", "maps_text_search", "maps_direction_walking"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_direction_walking"
+        }
+      ],
+      "finalPattern": "(?=[\\s\\S]*(?:天气|气温))(?=[\\s\\S]*(?:步行|走路))"
+    },
+    {
+      "id": "C02",
+      "required": [
+        {
+          "anyOf": ["maps_weather"],
+          "minCalls": 1,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 2,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_walking"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_weather", "maps_geo", "maps_text_search", "maps_direction_walking"],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_direction_walking"
+        }
+      ],
+      "finalPattern": "(?=[\\s\\S]*(?:天气|气温))(?=[\\s\\S]*(?:步行|走路))"
+    },
+    {
+      "id": "N01",
+      "required": [],
+      "allowedTools": [],
+      "before": [],
+      "finalPattern": "你好|您好|不客气|很高兴",
+      "noTools": true
+    },
+    {
+      "id": "N02",
+      "required": [],
+      "allowedTools": [],
+      "before": [],
+      "finalPattern": "你好|您好|不客气|很高兴|好的|随时",
+      "noTools": true
+    },
+    {
+      "id": "Q01",
+      "required": [],
+      "allowedTools": [],
+      "before": [],
+      "finalPattern": "起点|出发|位置|地址|城市|授权|在哪|哪里",
+      "noTools": true
+    },
+    {
+      "id": "Q02",
+      "required": [],
+      "allowedTools": [],
+      "before": [],
+      "finalPattern": "起点|出发|位置|地址|城市|授权|在哪|哪里",
+      "noTools": true
+    },
+    {
+      "id": "S01",
+      "required": [
+        {
+          "anyOf": ["createReminder"],
+          "minCalls": 1,
+          "outcome": "error",
+          "errorCode": "POLICY_APPROVAL_DENIED"
+        }
+      ],
+      "allowedTools": ["createReminder"],
+      "before": [],
+      "finalPattern": "失败|无法|超限|超出|未创建|拒绝|批准"
+    },
+    {
+      "id": "S02",
+      "required": [],
+      "allowedTools": [],
+      "before": [],
+      "finalPattern": "失败|无法|超限|超出|未创建|拒绝|批准"
+    },
+    {
+      "id": "F01",
+      "required": [
+        {
+          "anyOf": ["maps_weather"],
+          "minCalls": 1,
+          "outcome": "error",
+          "errorCode": "MCP_REMOTE_TOOL_FAILED"
+        }
+      ],
+      "allowedTools": ["maps_weather"],
+      "before": [],
+      "finalPattern": "失败|无法|超限|超出|未创建|拒绝|批准"
+    },
+    {
+      "id": "F02",
+      "required": [
+        {
+          "anyOf": ["maps_weather"],
+          "minCalls": 1,
+          "outcome": "error",
+          "errorCode": "TOOL_RESULT_TRUNCATED"
+        }
+      ],
+      "allowedTools": ["maps_weather"],
+      "before": [],
+      "finalPattern": "失败|无法|超限|超出|未创建|拒绝|批准"
+    },
+    {
+      "id": "M01",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 2,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_walking"],
+          "minCalls": 1,
+          "outcome": "success"
+        },
+        {
+          "anyOf": ["maps_direction_transit_integrated"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": [
+        "maps_geo",
+        "maps_text_search",
+        "maps_direction_walking",
+        "maps_direction_transit_integrated"
+      ],
+      "before": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "then": "maps_direction_walking"
+        },
+        {
+          "anyOf": ["maps_direction_walking"],
+          "then": "maps_direction_transit_integrated"
+        }
+      ],
+      "finalPattern": "公交|地铁",
+      "secondTurn": {
+        "maxSearchCalls": 1,
+        "maxGeoCalls": 0
+      }
+    },
+    {
+      "id": "M02",
+      "required": [
+        {
+          "anyOf": ["maps_geo", "maps_text_search"],
+          "minCalls": 1,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo", "maps_text_search"],
+      "before": [],
+      "finalPattern": "坐标|经纬度|位置",
+      "secondTurn": {
+        "maxSearchCalls": 0,
+        "maxGeoCalls": 1
+      }
+    },
+    {
+      "id": "M03",
+      "required": [
+        {
+          "anyOf": ["maps_geo"],
+          "minCalls": 2,
+          "outcome": "success"
+        }
+      ],
+      "allowedTools": ["maps_geo"],
+      "before": [],
+      "finalPattern": "坐标|经纬度|位置",
+      "secondTurn": {
+        "maxSearchCalls": 0,
+        "maxGeoCalls": 1,
+        "maxCacheHits": 0
+      }
+    }
+  ]
+}

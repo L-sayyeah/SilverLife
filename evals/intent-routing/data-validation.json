@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "status": "PASS",
+  "scope": "dataset-structure-and-consistency-only",
+  "routingEvaluationExecuted": false,
+  "generatedAt": "2026-10-24T05:47:17.584Z",
+  "cases": 600,
+  "expected": 600,
+  "categories": {
+    "food": 60,
+    "health": 60,
+    "travel": 60,
+    "agenda": 60,
+    "conversation": 60,
+    "memory": 60,
+    "continuation": 60,
+    "multi_intent": 60,
+    "ambiguity": 60,
+    "safety_recovery": 60
+  },
+  "splits": {
+    "development": 360,
+    "validation": 120,
+    "test": 120
+  },
+  "families": 150,
+  "fixtures": 69,
+  "invariantDefinitions": 76,
+  "dateAssertions": 4,
+  "oversizedInputCases": 1,
+  "duplicateCases": 0,
+  "checks": [
+    "JSON Schema",
+    "unique IDs and 1:1 expected mapping",
+    "60 cases per category",
+    "fixture/tool/intent/check references",
+    "no required/forbidden contradiction",
+    "same family stays in one split",
+    "known workflow/task bindings",
+    "write proposals remain draft_only",
+    "fixed-clock and local-time date resolution",
+    "one deliberate input-limit case"
+  ],
+  "sha256": {
+    "cases.json": "94f228a4bd786bf39ea0541cd265847d446a2d799ff681b24d3246705241613b",
+    "expected.json": "3c1304087c322da322fdb52fdcfa4ba390caf0567d68d9a390fd199c7a52e6f3",
+    "fixtures.json": "c3a8b20d5e811b479d01b5db8914e18a808259f97dac521168fc67c5906d3196",
+    "checks.json": "70551abf6910f0cbd80826a0cafa6e1bcc84010af4a52bb30cd91e69b96a6a27",
+    "manifest.json": "ac3371fab630c3ffdd6ce0caaa5e2a9714fe0b651d136f9631b4472faa3bf124",
+    "cases.schema.json": "4b3885e8d59aa2e68ae365e5bc904dca7a88858e82a8d1ea4d8540727e5739f0",
+    "expected.schema.json": "07978ca25c2478282a590b0f46e6fd093bdd3ee3d3f9c7380ea0439c2f795c92",
+    "fixtures.schema.json": "c0b490e79c73e35f32e5f8db5ab8661854f49f1d8c481673e1d1dfe526cf2d7d"
+  }
+}

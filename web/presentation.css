@@ -1,0 +1,847 @@
+/* Conversation first: bounded previews, full source details on demand. */
+:root {
+  --readable-ink: #263c32;
+  --readable-muted: #52645a;
+  --card-line: #d7e4da;
+}
+.session-item > small {
+  font-size: 13px;
+  color: var(--readable-muted);
+}
+.session-item:is([data-running="true"], [data-unread="true"]) > small {
+  background: #e5f0e7;
+  color: #315d42;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.message.assistant .message-body {
+  width: 100%;
+}
+.message-body {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--readable-ink);
+}
+.message-text {
+  max-width: 72ch;
+}
+.message-text :is(h3, h4) {
+  font-size: 19px;
+  margin: 22px 0 10px;
+}
+.message-text :is(ul, ol) {
+  padding-left: 1.6em;
+  margin: 10px 0 18px;
+}
+.message-text li {
+  padding-left: 4px;
+  margin: 7px 0;
+}
+.message-text pre {
+  white-space: pre-wrap;
+  background: #f1f5f0;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.readable-prose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.readable-prose > :first-child {
+  margin-top: 0;
+}
+.readable-prose > :last-child {
+  margin-bottom: 0;
+}
+.readable-prose :is(h3, h4) {
+  color: #294f3b;
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 22px 0 10px;
+}
+.readable-prose a {
+  color: #285e46;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.readable-prose code {
+  font-size: 0.9em;
+  padding: 2px 5px;
+  background: #eff3ed;
+  border-radius: 4px;
+}
+.readable-prose pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f1f5f0;
+  padding: 14px;
+  border-radius: 10px;
+}
+.readable-prose pre code {
+  padding: 0;
+  background: none;
+}
+.readable-prose blockquote {
+  border-left: 3px solid #88a78f;
+  padding: 8px 14px;
+  margin: 14px 0;
+  color: var(--readable-muted);
+  background: #f5f8f3;
+}
+.readable-prose hr {
+  border: 0;
+  border-top: 1px solid var(--card-line);
+  margin: 22px 0;
+}
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  margin: 14px 0;
+}
+:is(.message-body, .agenda-dialog) .table-scroll table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.table-scroll :is(th, td) {
+  min-width: 100px;
+  padding: 10px 12px;
+  white-space: normal;
+  vertical-align: top;
+  text-align: left;
+  border: 1px solid var(--card-line);
+}
+.table-scroll th {
+  background: #edf4ec;
+}
+.table-scroll tbody tr:nth-child(even) {
+  background: #f8faf7;
+}
+.message-text table {
+  font-size: 16px;
+}
+.message-text td,
+.message-text th {
+  white-space: normal;
+  min-width: 90px;
+}
+.message-body :is(button, select),
+.agenda-dialog button {
+  font-size: 16px;
+}
+.topbar-right .text-button {
+  font-size: 15px;
+  min-height: 44px;
+}
+.business-card[data-recipe-count="1"] .recipe-panel > h4 {
+  display: none;
+}
+.business-card[data-kind="route"]:has(> details[open]) > .route-metrics {
+  display: none;
+}
+.message-results,
+.message-actions {
+  width: 100%;
+  max-width: 720px;
+}
+.agenda-card {
+  background: #fff;
+  border-color: var(--card-line);
+  box-shadow: 0 4px 18px #2d503506;
+  padding: 22px;
+  border-radius: 18px;
+}
+.agenda-card h3,
+.message-actions .agenda-card h3 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+.agenda-card :is(h4, h5) {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 18px 0 10px;
+}
+.agenda-card small,
+.record-meta {
+  color: var(--readable-muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.agenda-card p {
+  margin: 12px 0;
+  font-size: 17px;
+}
+.agenda-card .card-meta {
+  font-size: 15px;
+  color: var(--readable-muted);
+  line-height: 1.7;
+}
+.agenda-card .card-preferences {
+  padding: 8px 12px;
+  background: #f5f7f0;
+  border-radius: 8px;
+  color: #426044;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.agenda-card-actions {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--card-line);
+}
+.business-card-actions {
+  gap: 10px;
+  align-items: stretch;
+}
+.business-card-actions > :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  line-height: 1.5;
+  text-align: center;
+  flex: 0 1 auto;
+}
+.business-card-actions > a {
+  background: #eaf3ec;
+  border: 1px solid #adc7b3;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.business-card-actions > a:hover {
+  background: #deebdf;
+}
+.agenda-card button,
+.agenda-dialog button {
+  cursor: pointer;
+  min-height: 44px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.agenda-card button:hover,
+.agenda-dialog button:hover {
+  background: #edf5ef;
+  border-color: #779a82;
+}
+.agenda-card button.confirm-action {
+  color: white;
+  background: #386b51;
+  border-color: #386b51;
+  padding-inline: 24px;
+}
+.agenda-card[data-status="pending"] {
+  border-left: 4px solid #c89547;
+}
+.agenda-card[data-status="completed"] {
+  border-left: 4px solid #6a9b7c;
+}
+.agenda-card[data-status="cancelled"],
+.agenda-card[data-status="expired"] {
+  background: #f7f8f6;
+}
+.action-status {
+  display: inline-block !important;
+  width: fit-content;
+  background: #edf4ef;
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+[data-status="pending"] .action-status {
+  background: #fff3df;
+  color: #77511e;
+}
+.record-fields {
+  margin: 16px 0;
+}
+.record-fields > div {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  gap: 14px;
+  margin: 10px 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.record-fields dt {
+  color: var(--readable-muted);
+}
+.record-fields dd {
+  margin: 0;
+  font-weight: 500;
+}
+.content-disclosure,
+.remaining-steps,
+.reply-continuation {
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  padding: 0 14px;
+  margin: 14px 0;
+}
+:is(.content-disclosure, .remaining-steps, .reply-continuation) > summary {
+  min-height: 44px;
+  cursor: pointer;
+  padding: 10px 0;
+  color: #356447;
+  font-weight: 500;
+}
+.compact-content:has(> details[open]) > .content-preview {
+  display: none;
+}
+.folded-reply:has(> .reply-continuation[open]) > .reply-preview {
+  display: none;
+}
+.compact-content > .content-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.readable-prose p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+  font-size: 17px;
+}
+.business-card > details > summary {
+  border-radius: 10px;
+  background: #f0f5ef;
+  padding: 12px 14px;
+  font-size: 17px;
+}
+.business-card > details > div {
+  padding-top: 4px;
+}
+.recipe-panel {
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--card-line);
+}
+.recipe-panel:last-child {
+  border-bottom: 0;
+}
+.recipe-panel h4 {
+  font-size: 20px;
+}
+.ingredient-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 !important;
+  gap: 8px;
+}
+.ingredient-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+  background: #f4f7f1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0;
+  font-size: 16px;
+}
+.ingredient-list strong {
+  color: #53634e;
+  font-weight: 500;
+  text-align: right;
+}
+.recipe-steps {
+  padding-left: 1.8em;
+}
+.recipe-steps > li {
+  padding-left: 8px;
+  margin-block: 16px;
+}
+.recipe-steps > li::marker {
+  color: #477654;
+  font-weight: 700;
+}
+.recipe-steps p {
+  margin: 4px 0;
+}
+.menu-day {
+  border-bottom: 1px solid var(--card-line);
+  padding-bottom: 10px;
+}
+.menu-day > summary small {
+  display: block;
+  font-weight: 400;
+  padding-left: 18px;
+  margin: 2px 0;
+}
+.menu-day > summary {
+  padding: 14px 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+.menu-meal {
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  margin: 12px 0;
+  padding: 14px;
+}
+.menu-meal > h4 {
+  font-size: 17px;
+  color: #477151;
+  margin: 0 0 8px;
+}
+.menu-recipe + .menu-recipe {
+  border-top: 1px solid var(--card-line);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.business-card .menu-recipe {
+  margin-block: 0;
+}
+.menu-recipe > summary {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  min-height: 44px;
+  padding-block: 4px;
+}
+.menu-recipe > summary small {
+  font-weight: 400;
+  padding-left: 20px;
+  margin: 4px 0 0;
+}
+.menu-recipe .recipe-panel > h4 {
+  display: none;
+}
+.shopping-list {
+  columns: 2;
+  padding-left: 24px;
+}
+.route-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  background: #f0f5ef;
+  border-radius: 12px;
+  margin: 16px 0;
+  padding: 14px 8px;
+}
+.route-metrics > div {
+  padding: 0 8px;
+  border-right: 1px solid #d5e1d3;
+}
+.route-metrics > div:last-child {
+  border-right: 0;
+}
+.route-metrics dt {
+  font-size: 14px;
+  color: var(--readable-muted);
+}
+.route-metrics dd {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 5px 0 0;
+  line-height: 1.5;
+}
+.route-alternative + .route-alternative {
+  border-top: 1px solid var(--card-line);
+  margin-top: 24px;
+  padding-top: 6px;
+}
+.route-map {
+  margin: 14px 0 22px;
+  padding: 12px;
+  background: #f7f9f6;
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+}
+.route-map img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+.route-choice {
+  display: block;
+  font-size: 15px;
+  color: var(--readable-muted);
+  margin: 14px 0;
+}
+.route-choice select {
+  display: block;
+  margin-top: 6px;
+}
+.route-map p {
+  font-size: 14px;
+  color: var(--readable-muted);
+  margin: 8px 0 0;
+}
+.route-timeline {
+  padding: 0 0 0 20px !important;
+  list-style: none;
+  margin: 16px 0;
+}
+.route-timeline > li {
+  position: relative;
+  margin: 0 !important;
+  border-left: 2px solid #cadace;
+  padding: 0 0 24px 22px;
+}
+.route-timeline > li:last-child {
+  border-left-color: transparent;
+  padding-bottom: 6px;
+}
+.route-timeline > li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 3px solid #4e8060;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  left: -9px;
+  top: 7px;
+}
+.route-timeline > li[data-mode="walking"]::before {
+  border-color: #859587;
+}
+.route-leg-label {
+  display: block;
+  color: #5b6c60;
+  font-size: 14px;
+}
+.route-timeline strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.route-timeline p {
+  margin-block: 6px;
+}
+.business-card a {
+  color: #356447;
+  text-underline-offset: 4px;
+  padding: 8px 0;
+  font-size: 16px;
+}
+.agenda-dialog {
+  width: min(1000px, calc(100vw - 16px));
+  max-width: none;
+  border-radius: 20px;
+}
+.agenda-dialog .dialog-heading {
+  padding-block: 10px;
+}
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--readable-muted);
+  margin-top: 18px;
+}
+.calendar-day-agenda {
+  padding: 8px 18px 18px;
+  background: #f4f7f2;
+  border-radius: 14px;
+  margin-top: 18px;
+}
+.calendar-day-agenda h3 {
+  font-size: 18px;
+  line-height: 1.6;
+  scroll-margin-top: 90px;
+}
+.calendar-grid {
+  gap: 5px;
+}
+.calendar-grid .calendar-day {
+  position: relative;
+  border-radius: 10px;
+  min-height: 90px;
+  font-size: 17px;
+  overflow: hidden;
+}
+.calendar-day .calendar-event-preview {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  padding: 0 2px;
+  color: #40684b;
+}
+.calendar-day.is-today > span:first-child {
+  color: white;
+  background: #477654;
+  border-radius: 50%;
+  min-width: 28px;
+  min-height: 28px;
+  line-height: 28px;
+}
+.calendar-day.workday small {
+  color: #8a6147;
+}
+.calendar-grid .calendar-day[aria-pressed="true"] {
+  background: #e4f1e6;
+  border: 2px solid #38694d;
+  box-shadow: 0 0 0 1px #38694d;
+}
+.calendar-grid .calendar-event-count {
+  background: #e7f0e6;
+  border-radius: 5px;
+  color: #365e41;
+  padding: 0 5px;
+  font-size: 13px;
+}
+.calendar-grid .calendar-holiday {
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.agenda-list-item {
+  border: 0;
+  padding: 0;
+  margin: 10px 0;
+}
+.agenda-list-item > button {
+  display: block;
+  background: white;
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  padding: 16px;
+  white-space: normal;
+}
+.agenda-list-item strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+.agenda-list-item small {
+  display: block;
+  font-size: 14px;
+  color: var(--readable-muted);
+  line-height: 1.6;
+}
+.record-tag {
+  display: inline-block;
+  font-size: 13px;
+  border-radius: 5px;
+  background: #edf4ec;
+  color: #426448;
+  padding: 2px 7px;
+}
+.record-list-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.record-open-hint {
+  color: var(--readable-muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.note-excerpt {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #536258;
+  margin: 10px 0 0;
+}
+.record-empty {
+  padding: 16px 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #52645a;
+}
+#notes-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+#notes-search label {
+  grid-column: 1 / -1;
+}
+#notes-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#notes-list .agenda-list-item {
+  margin: 0;
+}
+#notes-list .agenda-list-item > button {
+  height: 100%;
+}
+#agenda-detail-body {
+  padding-top: 6px;
+}
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #488665;
+  outline-offset: 3px;
+}
+@media (max-width: 750px) {
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .calendar-day-agenda {
+    margin-top: 10px;
+  }
+  .agenda-dialog {
+    padding: 14px;
+  }
+  .calendar-grid {
+    gap: 3px;
+  }
+  .calendar-grid .calendar-day {
+    min-height: 64px;
+  }
+  .calendar-event-preview {
+    display: none !important;
+  }
+  .agenda-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .message-body {
+    max-width: calc(100% - 37px);
+    font-size: 17px;
+  }
+  .message.assistant {
+    gap: 0;
+  }
+  .message.assistant .message-avatar {
+    display: none;
+  }
+  .message.assistant .message-body {
+    max-width: 100%;
+  }
+  .ingredient-list,
+  #notes-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .route-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 0;
+  }
+  .route-metrics > div:nth-child(2) {
+    border-right: 0;
+  }
+  .calendar-toolbar {
+    gap: 6px;
+  }
+  .calendar-toolbar button {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .calendar-toolbar label {
+    order: -1;
+    width: 100%;
+  }
+  .record-fields > div {
+    gap: 8px;
+  }
+  .business-card > details > summary {
+    padding-inline: 10px;
+  }
+  .content-disclosure,
+  .remaining-steps {
+    padding-inline: 10px;
+  }
+  .business-card-actions > :is(button, a) {
+    flex: 1 1 140px;
+  }
+  .menu-meal {
+    padding: 12px;
+  }
+  .route-map {
+    padding: 10px;
+  }
+  .route-map img {
+    max-height: 220px;
+  }
+}
+/* Photo input stays in the conversation, with the same touch target sizes. */
+.image-drafts,
+.message-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0;
+}
+.image-draft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.image-preview-button {
+  display: block;
+  border: 1px solid #c7d6cc;
+  border-radius: 12px;
+  padding: 4px;
+  background: #fff;
+  cursor: zoom-in;
+}
+.image-preview-button img {
+  display: block;
+  width: 120px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.image-status {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #52645b;
+}
+.image-viewer {
+  width: min(900px, 94vw);
+}
+.image-viewer h2 {
+  overflow-wrap: anywhere;
+}
+.image-viewer img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  margin: auto;
+}
+.service-warning {
+  padding: 12px 20px;
+  color: #634a20;
+  background: #fff5df;
+  border-bottom: 1px solid #e6d4ad;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#storage-recovery p {
+  margin: 0 0 6px;
+}
+#storage-recovery button {
+  min-height: 44px;
+  margin-right: 12px;
+  white-space: normal;
+}

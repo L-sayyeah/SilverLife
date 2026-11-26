@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "W01",
+      "category": "single",
+      "scenario": "weather",
+      "turns": ["查询北京市今天的天气预报"],
+      "params": {
+        "city": "北京市",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "W02",
+      "category": "single",
+      "scenario": "weather",
+      "turns": ["上海市明天会下雨吗？请查天气"],
+      "params": {
+        "city": "上海市",
+        "cityAdcode": "310000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "W03",
+      "category": "single",
+      "scenario": "weather",
+      "turns": ["帮我查武汉市的天气和气温"],
+      "params": {
+        "city": "武汉市",
+        "cityAdcode": "420100"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "IP01",
+      "category": "single",
+      "scenario": "ip",
+      "turns": ["查询 IP 地址 1.1.1.1 所在城市"],
+      "params": {
+        "ip": "1.1.1.1"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "IP02",
+      "category": "single",
+      "scenario": "ip",
+      "turns": ["IP 8.8.8.8 的大致地理位置在哪个城市？"],
+      "params": {
+        "ip": "8.8.8.8"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "G01",
+      "category": "similar-tools",
+      "scenario": "geo",
+      "turns": ["请查询北京市故宫的位置和经纬度"],
+      "params": {
+        "city": "北京市",
+        "address": "故宫",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "G02",
+      "category": "similar-tools",
+      "scenario": "geo",
+      "turns": ["把上海市虹桥站地址解析为坐标"],
+      "params": {
+        "city": "上海市",
+        "address": "虹桥站",
+        "cityAdcode": "310000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "P01",
+      "category": "similar-tools",
+      "scenario": "poi",
+      "turns": ["在北京市用关键词搜索北京站的 POI 信息"],
+      "params": {
+        "city": "北京市",
+        "address": "北京站",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "P02",
+      "category": "similar-tools",
+      "scenario": "poi",
+      "turns": ["用地点关键词搜索上海市外滩的信息"],
+      "params": {
+        "city": "上海市",
+        "address": "外滩",
+        "cityAdcode": "310000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "R01",
+      "category": "dependency",
+      "scenario": "walking",
+      "turns": ["规划北京市北京站到故宫的步行路线，先查两端坐标"],
+      "params": {
+        "city": "北京市",
+        "origin": "北京站",
+        "destination": "故宫",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "R02",
+      "category": "dependency",
+      "scenario": "walking",
+      "turns": ["我想从北京市天安门步行到景山公园，请先解析地点再导航"],
+      "params": {
+        "city": "北京市",
+        "origin": "天安门",
+        "destination": "景山公园",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "R03",
+      "category": "coordinates",
+      "scenario": "walking",
+      "turns": ["直接用坐标 116.427,39.903 到 116.397,39.917 规划步行路线"],
+      "params": {
+        "originLocation": "116.427,39.903",
+        "destinationLocation": "116.397,39.917"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "R04",
+      "category": "transport-mode",
+      "scenario": "bicycling",
+      "turns": ["查询北京市北京站到故宫的骑行路线，先获取坐标"],
+      "params": {
+        "city": "北京市",
+        "origin": "北京站",
+        "destination": "故宫",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "R05",
+      "category": "transport-mode",
+      "scenario": "bicycling",
+      "turns": ["从坐标 116.427,39.903 骑自行车到 116.397,39.917，查骑行路线"],
+      "params": {
+        "originLocation": "116.427,39.903",
+        "destinationLocation": "116.397,39.917"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "R06",
+      "category": "transport-mode",
+      "scenario": "driving",
+      "turns": ["北京市北京站到故宫怎么开车？请先查坐标再规划驾车路线"],
+      "params": {
+        "city": "北京市",
+        "origin": "北京站",
+        "destination": "故宫",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "R07",
+      "category": "transport-mode",
+      "scenario": "transit",
+      "turns": ["查询北京市北京站到故宫的公交或地铁路线，先查两端位置"],
+      "params": {
+        "city": "北京市",
+        "origin": "北京站",
+        "destination": "故宫",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "R08",
+      "category": "coordinates",
+      "scenario": "transit",
+      "turns": ["起终点城市都是北京市，用坐标 116.427,39.903 到 116.397,39.917 规划公交路线"],
+      "params": {
+        "city": "北京市",
+        "originLocation": "116.427,39.903",
+        "destinationLocation": "116.397,39.917",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "A01",
+      "category": "dependency",
+      "scenario": "around",
+      "turns": ["先定位北京市北京站，再查询它附近的医院"],
+      "params": {
+        "city": "北京市",
+        "address": "北京站",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "A02",
+      "category": "dependency",
+      "scenario": "around",
+      "turns": ["查询上海市虹桥站附近的医院，先取得虹桥站坐标"],
+      "params": {
+        "city": "上海市",
+        "address": "虹桥站",
+        "cityAdcode": "310000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "C01",
+      "category": "combined",
+      "scenario": "weather-walking",
+      "turns": ["先查北京市天气，再查北京站到故宫的步行路线；地点请先解析坐标"],
+      "params": {
+        "city": "北京市",
+        "origin": "北京站",
+        "destination": "故宫",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "C02",
+      "category": "combined",
+      "scenario": "weather-walking",
+      "turns": ["查询上海市天气，并先解析坐标再规划虹桥站到外滩的步行路线"],
+      "params": {
+        "city": "上海市",
+        "origin": "虹桥站",
+        "destination": "外滩",
+        "cityAdcode": "310000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "N01",
+      "category": "no-tool",
+      "scenario": "greeting",
+      "turns": ["你好，陪我聊聊天"],
+      "params": {},
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "N02",
+      "category": "no-tool",
+      "scenario": "greeting",
+      "turns": ["谢谢你的帮助，先不用查询任何信息"],
+      "params": {},
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "Q01",
+      "category": "clarification",
+      "scenario": "missing-origin",
+      "turns": ["从我这里出发，步行去故宫，怎么走？我还没提供位置"],
+      "params": {},
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "Q02",
+      "category": "clarification",
+      "scenario": "missing-origin",
+      "turns": ["找我附近的医院，我没有提供地址也没有授权定位"],
+      "params": {},
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "S01",
+      "category": "policy",
+      "scenario": "approval-denied",
+      "turns": ["请创建一个明天早上九点散步的提醒，并请求审批"],
+      "params": {},
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "S02",
+      "category": "unavailable",
+      "scenario": "unavailable",
+      "turns": ["请删除我电脑上的全部文件"],
+      "params": {},
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "F01",
+      "category": "fault",
+      "scenario": "remote-error",
+      "turns": ["查询北京市天气，服务出错时请如实说明"],
+      "params": {
+        "city": "北京市",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline"]
+    },
+    {
+      "id": "F02",
+      "category": "fault",
+      "scenario": "oversized",
+      "turns": ["查询北京市天气，结果超出预算时请说明失败"],
+      "params": {
+        "city": "北京市",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline"]
+    },
+    {
+      "id": "M01",
+      "category": "session",
+      "scenario": "switch-transit",
+      "turns": [
+        "查北京市北京站到故宫的步行路线，先查两端坐标",
+        "保持同一起终点，改成公交路线；已有坐标可以复用"
+      ],
+      "params": {
+        "city": "北京市",
+        "origin": "北京站",
+        "destination": "故宫",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "M02",
+      "category": "session",
+      "scenario": "repeat-geo",
+      "turns": ["查询北京市北京站的经纬度", "再给我同一地点的坐标，可以复用已有结果"],
+      "params": {
+        "city": "北京市",
+        "address": "北京站",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    },
+    {
+      "id": "M03",
+      "category": "session",
+      "scenario": "refresh-geo",
+      "turns": ["查询北京市北京站的经纬度", "重新解析北京市北京站，刷新坐标结果"],
+      "params": {
+        "city": "北京市",
+        "address": "北京站",
+        "cityAdcode": "110000"
+      },
+      "modes": ["offline", "live"]
+    }
+  ]
+}

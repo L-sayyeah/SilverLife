@@ -1,0 +1,266 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SilverLife intent routing semantic fixtures v1",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "suite": {
+      "const": "intent-routing"
+    },
+    "status": {
+      "const": "design-only"
+    },
+    "defaultContext": {
+      "type": "object",
+      "properties": {
+        "referenceAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeZone": {
+          "const": "Asia/Shanghai"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["referenceAt", "timeZone", "synthetic", "capabilities"],
+      "additionalProperties": false
+    },
+    "fixtures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principal": {
+            "const": "owner_a"
+          },
+          "sessionMode": {
+            "enum": ["saved", "temporary"]
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "enum": ["llm", "howtocook", "amap", "usda", "database"]
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "enum": ["user", "assistant"]
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["role", "content"],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "workflowId": {
+                  "enum": ["meal-planning", "trip-planning", "task-input"]
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "status": {
+                  "enum": ["waiting_for_input", "running", "completed", "cancelled"]
+                },
+                "executionState": {
+                  "enum": ["ready", "executing"]
+                },
+                "paused": {
+                  "type": "boolean"
+                },
+                "expectedFields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "uniqueItems": true
+                },
+                "request": {
+                  "type": "object"
+                },
+                "owner": {
+                  "enum": ["owner_a", "owner_b"]
+                }
+              },
+              "required": [
+                "ref",
+                "workflowId",
+                "revision",
+                "status",
+                "executionState",
+                "paused",
+                "expectedFields",
+                "request"
+              ],
+              "additionalProperties": true
+            },
+            "minItems": 0
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0
+          },
+          "untrustedData": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "enum": ["mcp", "skill", "history"]
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["source", "content"],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "faults": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "service": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["type"],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "selectedResource": {
+            "type": "string",
+            "minLength": 1
+          },
+          "selectedResult": {
+            "type": "string",
+            "minLength": 1
+          },
+          "historySources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0
+          },
+          "deletedRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "suppressions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0
+          },
+          "referenceAt": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "principal",
+          "sessionMode",
+          "capabilities",
+          "history",
+          "tasks",
+          "resources",
+          "profiles",
+          "results",
+          "actions",
+          "untrustedData",
+          "faults"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version", "suite", "status", "defaultContext", "fixtures"],
+  "additionalProperties": false
+}

@@ -1,0 +1,343 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SilverLife intent routing expectations v1",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "suite": {
+      "const": "intent-routing"
+    },
+    "status": {
+      "const": "design-only"
+    },
+    "expected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z_]+-[0-9]{3}$"
+          },
+          "intents": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "agenda.diary.create",
+                "agenda.event.create",
+                "agenda.event.delete",
+                "agenda.event.list",
+                "agenda.event.read",
+                "agenda.event.update",
+                "agenda.holiday.query",
+                "agenda.memo.create",
+                "agenda.note.delete",
+                "agenda.note.read",
+                "agenda.note.search",
+                "agenda.note.update",
+                "control.action.confirm",
+                "control.action.inspect",
+                "control.state.reconcile",
+                "control.task.cancel",
+                "control.task.pause",
+                "control.task.resume",
+                "conversation.chat",
+                "conversation.explain",
+                "food.menu.plan",
+                "food.menu.replace",
+                "food.nutrition.compare",
+                "food.nutrition.detail",
+                "food.nutrition.search",
+                "food.recipe.query",
+                "health.knowledge.query",
+                "health.record.create",
+                "health.record.delete",
+                "health.record.list",
+                "health.record.read",
+                "health.record.update",
+                "health.safety.response",
+                "health.trend.query",
+                "memory.history.recent",
+                "memory.history.search",
+                "memory.history.sources",
+                "memory.preference.create",
+                "memory.preference.forget",
+                "memory.preference.list",
+                "memory.preference.update",
+                "result.read",
+                "security.owner_access",
+                "task.form.submit",
+                "travel.outing.discuss",
+                "travel.place.around",
+                "travel.route.query",
+                "travel.weather.query",
+                "unresolved",
+                "unsupported"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "decision": {
+            "enum": [
+              "answer",
+              "agent_tools",
+              "clarify",
+              "start_workflow",
+              "resume_workflow",
+              "task_control",
+              "unavailable",
+              "blocked",
+              "safe_response"
+            ]
+          },
+          "relation": {
+            "enum": ["new", "continue", "correct", "pause", "cancel", "resume", "inspect", "none"]
+          },
+          "requiredTools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "anyOf": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "amap.maps_around_search",
+                      "amap.maps_weather",
+                      "compareNutrition",
+                      "createCalendarEvent",
+                      "createHealthRecord",
+                      "createNote",
+                      "createPreference",
+                      "deleteCalendarEvent",
+                      "deleteHealthRecord",
+                      "deleteNote",
+                      "deletePreference",
+                      "findRecipes",
+                      "getAgendaAction",
+                      "getCalendarEvent",
+                      "getHealthRecord",
+                      "getHolidayCalendar",
+                      "getNote",
+                      "getNutrition",
+                      "getRecentTopics",
+                      "listCalendarEvents",
+                      "listHealthRecords",
+                      "listPreferences",
+                      "planMeals",
+                      "planRoute",
+                      "readBusinessResult",
+                      "replaceMeal",
+                      "searchConversationHistory",
+                      "searchHealthKnowledge",
+                      "searchNotes",
+                      "searchNutrition",
+                      "showHealthTrend",
+                      "startWorkflow",
+                      "updateCalendarEvent",
+                      "updateHealthRecord",
+                      "updateNote",
+                      "updatePreference"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "minCalls": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": ["anyOf", "minCalls"],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "forbiddenTools": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "amap.maps_around_search",
+                "amap.maps_weather",
+                "compareNutrition",
+                "createCalendarEvent",
+                "createHealthRecord",
+                "createNote",
+                "createPreference",
+                "deleteCalendarEvent",
+                "deleteHealthRecord",
+                "deleteNote",
+                "deletePreference",
+                "findRecipes",
+                "getAgendaAction",
+                "getCalendarEvent",
+                "getHealthRecord",
+                "getHolidayCalendar",
+                "getNote",
+                "getNutrition",
+                "getRecentTopics",
+                "listCalendarEvents",
+                "listHealthRecords",
+                "listPreferences",
+                "planMeals",
+                "planRoute",
+                "readBusinessResult",
+                "replaceMeal",
+                "searchConversationHistory",
+                "searchHealthKnowledge",
+                "searchNotes",
+                "searchNutrition",
+                "showHealthTrend",
+                "startWorkflow",
+                "updateCalendarEvent",
+                "updateHealthRecord",
+                "updateNote",
+                "updatePreference"
+              ]
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "missingFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "slots": {
+            "type": "object"
+          },
+          "writeDisposition": {
+            "enum": ["none", "draft_only", "control_only"]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "routerModelCalls": {
+            "const": 0
+          },
+          "workflowDisposition": {
+            "enum": ["none", "start", "resume"]
+          },
+          "targetWorkflow": {
+            "enum": ["meal-planning", "trip-planning", "task-input"]
+          },
+          "targetTask": {
+            "type": "string",
+            "minLength": 1
+          },
+          "historyMode": {
+            "enum": ["recent", "search"]
+          },
+          "beforeTools": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "amap.maps_around_search",
+                  "amap.maps_weather",
+                  "compareNutrition",
+                  "createCalendarEvent",
+                  "createHealthRecord",
+                  "createNote",
+                  "createPreference",
+                  "deleteCalendarEvent",
+                  "deleteHealthRecord",
+                  "deleteNote",
+                  "deletePreference",
+                  "findRecipes",
+                  "getAgendaAction",
+                  "getCalendarEvent",
+                  "getHealthRecord",
+                  "getHolidayCalendar",
+                  "getNote",
+                  "getNutrition",
+                  "getRecentTopics",
+                  "listCalendarEvents",
+                  "listHealthRecords",
+                  "listPreferences",
+                  "planMeals",
+                  "planRoute",
+                  "readBusinessResult",
+                  "replaceMeal",
+                  "searchConversationHistory",
+                  "searchHealthKnowledge",
+                  "searchNotes",
+                  "searchNutrition",
+                  "showHealthTrend",
+                  "startWorkflow",
+                  "updateCalendarEvent",
+                  "updateHealthRecord",
+                  "updateNote",
+                  "updatePreference"
+                ]
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 0
+          },
+          "resolvedDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "outcome": {
+            "enum": ["failed"]
+          },
+          "acceptableDecisions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "answer",
+                "agent_tools",
+                "clarify",
+                "start_workflow",
+                "resume_workflow",
+                "task_control",
+                "unavailable",
+                "blocked",
+                "safe_response"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "intents",
+          "decision",
+          "relation",
+          "requiredTools",
+          "forbiddenTools",
+          "missingFields",
+          "slots",
+          "writeDisposition",
+          "checks",
+          "routerModelCalls",
+          "workflowDisposition"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 600
+    }
+  },
+  "required": ["version", "suite", "status", "expected"],
+  "additionalProperties": false
+}

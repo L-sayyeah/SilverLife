@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "expected": [
+    {
+      "id": "F01",
+      "outcome": "menu",
+      "peopleCount": 1,
+      "preferences": ["软烂易咀嚼", "清淡"],
+      "maxMcpCalls": 6
+    },
+    {
+      "id": "F02",
+      "outcome": "menu",
+      "peopleCount": 2,
+      "preferences": ["软烂易咀嚼"],
+      "maxMcpCalls": 6
+    },
+    { "id": "F03", "outcome": "recipes", "maxMcpCalls": 2 },
+    { "id": "F04", "outcome": "no_match", "maxMcpCalls": 1 },
+    { "id": "F05", "outcome": "menu", "partial": true, "preferences": ["清淡"], "maxMcpCalls": 6 },
+    { "id": "F06", "outcome": "recipes", "maxMcpCalls": 2 },
+    { "id": "F07", "outcome": "menu", "peopleCount": 1, "preferences": ["清淡"], "maxMcpCalls": 6 },
+    {
+      "id": "T01",
+      "outcome": "route",
+      "mode": "walking",
+      "origin": "北京站",
+      "destination": "北京故宫",
+      "maxMcpCalls": 6
+    },
+    {
+      "id": "T02",
+      "outcome": "route",
+      "mode": "transit",
+      "origin": "西安北站",
+      "destination": "西安交通大学兴庆校区",
+      "departureDate": "2026-10-26",
+      "departureTime": "09:00",
+      "maxMcpCalls": 6
+    },
+    {
+      "id": "T03",
+      "outcome": "route",
+      "mode": "driving",
+      "origin": "北京站",
+      "destination": "北京故宫",
+      "maxMcpCalls": 6
+    },
+    { "id": "T04", "outcome": "place_choices", "maxMcpCalls": 4 },
+    { "id": "T05", "outcome": "clarification", "maxMcpCalls": 0 },
+    { "id": "T06", "outcome": "failure", "maxMcpCalls": 6 },
+    {
+      "id": "T07",
+      "outcome": "route",
+      "mode": "walking",
+      "origin": "北京站",
+      "destination": "北京故宫",
+      "maxMcpCalls": 10
+    }
+  ]
+}

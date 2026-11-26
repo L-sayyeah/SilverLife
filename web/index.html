@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>SilverLife · 日常有陪伴</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23edf3e9'/%3E%3Cpath d='M25 6C11 3 4 11 8 20c6 10 20 3 17-14ZM6 28 21 11' fill='none' stroke='%2360805d' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/agenda.css" />
+    <link rel="stylesheet" href="/presentation.css" />
+    <script src="/presentation.js" defer></script>
+    <script src="/agenda.js" defer></script>
+    <script src="/health.js" defer></script>
+    <script src="/reminders.js" defer></script>
+    <script src="/planning.js" defer></script>
+    <script src="/images.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path d="M20 4C10 2 3 7 5 14s15 8 15-10Z" />
+        <path d="M4 21 16 9M9 16V9M10 15h7" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="chat" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 18 0Z" />
+        <path d="M7 10h9M7 14h6" />
+      </symbol>
+      <symbol id="bowl" viewBox="0 0 24 24">
+        <path d="M3 12h18a9 9 0 0 1-18 0ZM7 21h10M8 3v5M13 2v6M18 4v4" />
+      </symbol>
+      <symbol id="map" viewBox="0 0 24 24">
+        <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 21 3 12C-2 5 8 0 12 7c4-7 14-2 9 5Z" />
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3ZM20 2v4M18 4h4" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6" /></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M4 3h14a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2ZM4 17h16M9 7h6M9 11h4" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="会话列表">
+        <a class="brand" href="/" aria-label="SilverLife 首页"
+          ><span class="brand-icon"
+            ><svg><use href="#leaf" /></svg></span
+          ><span>SilverLife<small>让日常，多一点从容</small></span></a
+        >
+        <button class="new-chat" id="new-chat">
+          <svg><use href="#plus" /></svg>开启新的对话<span>↗</span>
+        </button>
+        <div class="sidebar-label">我的对话 <span id="conversation-count">0</span></div>
+        <nav class="session-list" id="session-list" aria-label="选择会话"></nav>
+        <button class="text-button sidebar-more" id="more-sessions" hidden>加载更多对话</button>
+        <div class="sidebar-bottom">
+          <button class="memory-entry" id="open-memory">
+            <svg><use href="#book" /></svg><span>我的记忆<small>查看和管理已保存的偏好</small></span
+            ><span>↗</span>
+          </button>
+          <div class="local-note">
+            <span class="status-dot"></span>本机聊天窗口 <span class="version">v0.1</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-menu" id="toggle-sidebar" aria-label="打开会话列表">
+              <svg><use href="#menu" /></svg></button
+            ><span class="topbar-title" id="session-title">我的生活助手</span
+            ><span class="session-badge" id="session-badge">正在准备对话</span>
+          </div>
+          <div class="topbar-right">
+            <button class="text-button" id="open-calendar" type="button">日历</button>
+            <button class="text-button" id="open-notes" type="button">备忘录</button>
+            <button class="text-button" id="open-health" type="button">健康记录</button>
+            <button class="text-button" id="open-reminders" type="button">
+              提醒<span id="reminder-badge" hidden></span>
+            </button>
+            <span id="account-avatar" class="account-avatar" role="img" hidden></span>
+            <button class="text-button" id="logout" type="button" hidden>退出</button>
+            <span class="connection" id="connection"><span class="status-dot"></span>正在连接</span
+            ><button
+              class="icon-button"
+              id="rename-session"
+              aria-label="修改会话名称"
+              title="修改名称"
+            >
+              ✎</button
+            ><button
+              class="icon-button delete-session"
+              id="delete-session"
+              aria-label="删除当前会话"
+              title="删除当前会话"
+            >
+              ⌫
+            </button>
+          </div>
+        </header>
+        <div id="demo-banner" class="demo-banner" hidden>
+          演示模式 · 体验界面和记忆功能，不连接真实模型或 MCP 服务
+        </div>
+        <div class="notice" id="notice" role="status" hidden>
+          <span id="notice-text"></span><button id="close-notice" aria-label="关闭提示">×</button>
+        </div>
+        <div id="service-warning" class="service-warning" role="status" hidden></div>
+        <section id="storage-recovery" class="service-warning" role="status" hidden>
+          <p>暂时无法连接会话存储。可以重试，或开启不保存到数据库的临时聊天。</p>
+          <button id="retry-storage" class="text-button" type="button">重试连接</button>
+          <button id="temporary-chat" class="text-button" type="button">
+            开启临时聊天（不保存）
+          </button>
+        </section>
+
+        <main class="conversation" id="conversation">
+          <section class="welcome" id="welcome">
+            <div class="welcome-mark">
+              <svg><use href="#leaf" /></svg><span class="mark-orbit"></span>
+            </div>
+            <p class="eyebrow">日常有陪伴，生活有滋味</p>
+            <h1>你好，我是 <span>SilverLife</span></h1>
+            <p class="welcome-copy">
+              今天想聊些什么？<br />一道家常菜，一段出行路线，或是生活里的小事。
+            </p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="我有鸡蛋和土豆，帮我推荐一道简单的家常菜。">
+                <span class="suggestion-icon peach"
+                  ><svg><use href="#bowl" /></svg></span
+                ><strong>今天吃点什么</strong><span>用家里的食材，做顿家常饭</span><i>↗</i>
+              </button>
+              <button class="suggestion" data-prompt="帮我规划从北京站到故宫的步行路线。">
+                <span class="suggestion-icon blue"
+                  ><svg><use href="#map" /></svg></span
+                ><strong>出门走一走</strong><span>查查路线，让出行更从容</span><i>↗</i>
+              </button>
+              <button
+                class="suggestion"
+                data-prompt="帮我查询鸡蛋和牛奶的营养成分，按每100克进行比较。"
+              >
+                <span class="suggestion-icon mint"
+                  ><svg><use href="#spark" /></svg></span
+                ><strong>了解食物营养</strong><span>看看食材里的营养小知识</span><i>↗</i>
+              </button>
+              <button class="suggestion" data-prompt="今天想找人聊聊天，陪我聊聊生活里的小事吧。">
+                <span class="suggestion-icon rose"
+                  ><svg><use href="#heart" /></svg></span
+                ><strong>和我聊一会儿</strong><span>说说今天发生的开心小事</span><i>↗</i>
+              </button>
+            </div>
+          </section>
+          <button class="text-button older-messages" id="older-messages" hidden>
+            查看更早的消息
+          </button>
+          <section
+            class="messages"
+            id="messages"
+            aria-label="聊天消息"
+            aria-live="polite"
+          ></section>
+        </main>
+
+        <div class="composer-area">
+          <div id="approval-host" class="approval-host" aria-live="polite"></div>
+          <div id="progress" class="progress" role="status" hidden>
+            <span class="spinner"></span><span id="progress-text">正在思考…</span>
+          </div>
+          <form id="chat-form" class="composer">
+            <div id="image-drafts" class="image-drafts" aria-label="待发送的图片" hidden></div>
+            <textarea
+              id="message-input"
+              placeholder="说说你今天想做什么…"
+              rows="2"
+              maxlength="16000"
+              aria-label="输入消息"
+            ></textarea>
+            <div class="composer-tools">
+              <input
+                id="image-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                hidden
+              />
+              <button id="add-image" class="text-button" type="button" disabled>添加图片</button>
+              <label class="recall-option" title="仅在这次提问中检索你以前已保存的对话"
+                ><input id="recall-history" type="checkbox" disabled />参考以前的对话</label
+              ><span id="storage-hint" class="storage-hint">正在检查会话存储</span
+              ><label id="workflow-mode-label" hidden
+                >任务处理<select id="workflow-mode">
+                  <option value="">自动</option>
+                  <option value="pause">先处理这件事</option>
+                  <option value="resume">继续原任务</option>
+                </select></label
+              ><button id="stop-button" class="stop-button" type="button" hidden>
+                <span></span>停止</button
+              ><button id="send-button" class="send-button" type="submit" aria-label="发送消息">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </form>
+          <p id="image-status" class="image-status" role="status">
+            每次最多3张，发送前可移除；图片会交给当前模型分析。
+          </p>
+          <p class="composer-footnote">
+            Enter 发送，Shift + Enter 换行 <span>·</span> AI 回答请核实，健康问题请咨询医生
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="calendar-dialog" class="dialog agenda-dialog">
+      <div class="dialog-heading">
+        <h2>我的日历</h2>
+        <button
+          type="button"
+          class="icon-button"
+          data-close-dialog="calendar-dialog"
+          aria-label="关闭日历"
+        >
+          ×
+        </button>
+      </div>
+      <div class="calendar-toolbar">
+        <button id="calendar-previous" type="button" aria-label="上个月">上个月</button
+        ><label>月份 <input type="month" id="calendar-month" min="1970-01" max="2100-12" /></label
+        ><button id="calendar-next" type="button" aria-label="下个月">下个月</button
+        ><button id="calendar-today" type="button">今天</button>
+      </div>
+      <p id="calendar-coverage" class="muted"></p>
+      <div class="calendar-legend">
+        <span>● 今天</span><span>浅绿为所选日期</span><span>休 / 班为放假调休</span>
+      </div>
+      <div class="calendar-layout">
+        <div id="calendar-grid" class="calendar-grid" aria-label="选择日期"></div>
+        <section class="calendar-day-agenda">
+          <h3 id="calendar-selected"></h3>
+          <div id="calendar-events"></div>
+        </section>
+      </div>
+      <button id="calendar-more" type="button" hidden>加载更多安排</button>
+      <p class="muted">
+        在对话中提出计划并确认保存；需要提醒时请说明具体时刻，可在确认卡编辑提醒和重复规则。
+      </p>
+    </dialog>
+    <dialog id="login-dialog" class="dialog agenda-dialog" aria-labelledby="auth-title">
+      <h2 id="auth-title">登录 SilverLife</h2>
+      <p id="auth-description">登录后可查看自己的对话、计划和提醒。</p>
+      <form id="login-form">
+        <label for="login-name">账号</label
+        ><input id="login-name" autocomplete="username" required maxlength="80" /><label
+          for="login-password"
+          >密码</label
+        ><input
+          id="login-password"
+          type="password"
+          autocomplete="current-password"
+          required
+          maxlength="256"
+        /><button type="submit">登录</button>
+      </form>
+      <form id="signup-form" hidden>
+        <label for="signup-name">账号</label>
+        <input
+          class="field"
+          id="signup-name"
+          autocomplete="username"
+          required
+          minlength="3"
+          maxlength="64"
+        />
+        <p>使用 3 至 64 个英文字母、数字、点、下划线或连字符，以字母或数字开头。</p>
+        <label for="signup-password">设置密码（至少 12 个字符）</label>
+        <input
+          class="field"
+          id="signup-password"
+          type="password"
+          autocomplete="new-password"
+          required
+          minlength="12"
+          maxlength="256"
+        />
+        <label for="signup-password-confirm">再次输入密码</label>
+        <input
+          class="field"
+          id="signup-password-confirm"
+          type="password"
+          autocomplete="new-password"
+          required
+          minlength="12"
+          maxlength="256"
+        />
+        <button type="submit">注册并登录</button>
+      </form>
+      <p id="login-error" role="alert"></p>
+      <button id="toggle-signup" type="button" hidden>注册账号</button>
+    </dialog>
+    <dialog id="reminders-dialog" class="dialog agenda-dialog">
+      <div class="dialog-heading">
+        <h2>我的提醒</h2>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog="reminders-dialog"
+          aria-label="关闭提醒"
+        >
+          ×
+        </button>
+      </div>
+      <p id="reminder-worker-status" role="status"></p>
+      <p id="push-status"></p>
+      <div class="agenda-card-actions">
+        <button id="enable-push" type="button">开启浏览器提醒</button
+        ><button id="disable-push" type="button" hidden>关闭本设备推送</button
+        ><button id="refresh-reminders" type="button">刷新提醒</button>
+      </div>
+      <p class="muted">
+        站内提醒会保留。系统通知默认隐藏具体内容；关闭聊天页后接收推送，需要后台服务持续运行、浏览器支持且允许通知。
+      </p>
+      <div id="reminder-list"></div>
+      <button id="reminders-more" type="button" hidden>加载更多通知</button>
+      <details>
+        <summary>已绑定的推送设备</summary>
+        <div id="push-devices"></div>
+      </details>
+    </dialog>
+    <dialog id="notes-dialog" class="dialog agenda-dialog">
+      <div class="dialog-heading">
+        <h2>我的备忘录与日记</h2>
+        <button
+          type="button"
+          class="icon-button"
+          data-close-dialog="notes-dialog"
+          aria-label="关闭备忘录"
+        >
+          ×
+        </button>
+      </div>
+      <form id="notes-search">
+        <label for="notes-query">关键词或日期</label
+        ><input
+          id="notes-query"
+          class="field"
+          maxlength="256"
+          placeholder="例如：购物，或 2026-11-01"
+        /><button type="submit">查询</button>
+      </form>
+      <p id="notes-count" class="record-meta" role="status"></p>
+      <div id="notes-list"></div>
+      <button id="notes-more" type="button" hidden>加载更多记录</button>
+      <p class="muted">在对话中说“帮我保存一条备忘录”即可创建，保存前会请你确认。</p>
+    </dialog>
+    <dialog id="health-dialog" class="dialog agenda-dialog" aria-labelledby="health-title">
+      <div class="dialog-heading">
+        <h2 id="health-title">我的健康记录</h2>
+        <button
+          type="button"
+          class="icon-button"
+          data-close-dialog="health-dialog"
+          aria-label="关闭健康记录"
+        >
+          ×
+        </button>
+      </div>
+      <form id="health-search" class="health-filters">
+        <label
+          >记录类型<select id="health-metric">
+            <option value="">全部记录</option>
+            <option value="blood_pressure">血压</option>
+            <option value="blood_glucose">血糖</option>
+            <option value="weight">体重</option>
+            <option value="sleep">睡眠</option>
+            <option value="activity">运动</option>
+          </select></label
+        >
+        <label>开始日期<input type="date" id="health-from" required /></label>
+        <label>结束日期<input type="date" id="health-to" required /></label>
+        <button type="submit">查看记录</button>
+      </form>
+      <div class="health-toolbar">
+        <button type="button" id="health-refresh">刷新记录</button>
+        <button type="button" id="health-add">通过对话添加</button>
+        <button type="button" id="health-show-trend" disabled aria-describedby="health-trend-hint">
+          查看趋势
+        </button>
+      </div>
+      <p id="health-trend-hint" class="muted">
+        选择一种记录类型后可查看趋势。修改、删除会请你再次确认。
+      </p>
+      <p id="health-status" role="status" aria-live="polite"></p>
+      <div id="health-list"></div>
+      <button id="health-more" type="button" hidden>加载更多记录</button>
+      <details id="health-trend" hidden>
+        <summary>健康趋势</summary>
+        <div id="health-trend-body"></div>
+      </details>
+      <p class="muted">这里只显示已确认保存的记录。删除健康记录不会同时删除原聊天中的文字。</p>
+    </dialog>
+    <dialog id="agenda-detail-dialog" class="dialog agenda-dialog">
+      <div class="dialog-heading">
+        <h2 id="agenda-detail-title">记录详情</h2>
+        <button
+          type="button"
+          class="icon-button"
+          data-close-dialog="agenda-detail-dialog"
+          aria-label="关闭详情"
+        >
+          ×
+        </button>
+      </div>
+      <div id="agenda-detail-body"></div>
+    </dialog>
+    <dialog id="new-dialog" class="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">开始一段新的对话</p>
+          <h2>今天，从这里开始</h2>
+        </div>
+        <button class="icon-button" data-close-dialog="new-dialog" aria-label="关闭">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <form id="new-session-form">
+        <label class="field-label" for="new-title">对话名称</label
+        ><input class="field" id="new-title" maxlength="200" placeholder="例如：我的家常菜计划" />
+        <label class="save-option"
+          ><input id="save-session" type="checkbox" /><span
+            ><strong>保存这段对话</strong
+            ><small
+              >对话、发送的图片和查询结果将存入数据库，方便下次继续；可随时删除。未勾选时仅在当前程序运行期间保留。</small
+            ></span
+          ></label
+        >
+        <p class="muted" id="storage-config-hint" hidden>尚未配置数据库，仍可使用临时聊天。</p>
+        <button class="primary-button full-width" id="create-session-button" type="submit">
+          开始聊天 <span>↗</span>
+        </button>
+      </form>
+    </dialog>
+
+    <dialog id="memory-dialog" class="dialog memory-dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">由你决定，记住什么</p>
+          <h2>我的记忆</h2>
+        </div>
+        <button class="icon-button" data-close-dialog="memory-dialog" aria-label="关闭">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <p class="muted">这里只保存你明确确认的偏好，用于已保存的对话。临时聊天不读取这些记忆。</p>
+      <div id="profile-list" class="profile-list"></div>
+      <button class="text-button" id="more-profiles" hidden>加载更多偏好</button>
+      <form id="profile-form" class="profile-form">
+        <h3 id="profile-form-title">添加一条偏好</h3>
+        <label class="field-label" for="profile-category">偏好类别</label
+        ><select class="field" id="profile-category">
+          <option value="food">饮食喜好</option>
+          <option value="communication">交流方式</option>
+          <option value="lifestyle">生活习惯</option>
+          <option value="accessibility">使用与出行需求</option>
+          <option value="other">其他</option></select
+        ><label class="field-label" for="profile-text">希望记住什么？</label
+        ><textarea
+          class="field"
+          id="profile-text"
+          maxlength="2048"
+          rows="3"
+          placeholder="例如：喜欢清淡一点的家常菜，回答时步骤简单一些。"
+          required
+        ></textarea>
+        <div class="profile-form-actions">
+          <button class="text-button" id="cancel-profile-edit" type="button" hidden>取消修改</button
+          ><button class="primary-button" id="save-profile-button" type="submit">
+            确认保存偏好
+          </button>
+        </div>
+      </form>
+      <div class="export-row">
+        <div>
+          <strong>导出已保存的数据</strong><small>下载你的对话和偏好，文件由你保管。</small>
+        </div>
+        <button class="secondary-button" id="export-data">导出 JSON ↗</button>
+      </div>
+    </dialog>
+
+    <dialog id="image-viewer" class="dialog image-viewer">
+      <div class="dialog-heading">
+        <h2 id="image-viewer-name">查看图片</h2>
+        <button
+          type="button"
+          class="icon-button"
+          data-close-dialog="image-viewer"
+          aria-label="关闭图片"
+        >
+          ×
+        </button>
+      </div>
+      <img id="image-viewer-image" alt="" />
+    </dialog>
+    <dialog id="rename-dialog" class="dialog">
+      <div class="dialog-heading">
+        <h2>修改对话名称</h2>
+        <button class="icon-button" data-close-dialog="rename-dialog" aria-label="关闭">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <form id="rename-form">
+        <input
+          class="field"
+          id="rename-title"
+          maxlength="200"
+          aria-label="对话名称"
+          required
+        /><button class="primary-button full-width" type="submit">保存名称</button>
+      </form>
+    </dialog>
+  </body>
+</html>

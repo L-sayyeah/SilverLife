@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "description": "Harness ablation tasks: 30 cases across 6 categories. Scripted model, deterministic tools.",
+  "tasks": [
+    {
+      "id": "S01",
+      "category": "single_tool",
+      "prompt": "北京今天天气怎么样？",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [{ "id": "s01c1", "name": "getWeather", "argumentsJson": "{}" }]
+        },
+        { "type": "final", "content": "北京今天晴，气温22℃。" }
+      ],
+      "rubric": { "finalIncludes": "晴", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "S02",
+      "category": "single_tool",
+      "prompt": "番茄和鸡蛋能做什么？",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "s02c1",
+              "name": "searchRecipes",
+              "argumentsJson": "{\"ingredients\":[\"番茄\",\"鸡蛋\"]}"
+            }
+          ]
+        },
+        { "type": "final", "content": "可以做番茄炒蛋。" }
+      ],
+      "rubric": { "finalIncludes": "番茄炒蛋", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "S03",
+      "category": "single_tool",
+      "prompt": "我的资料里叫什么名字？",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [{ "id": "s03c1", "name": "getProfile", "argumentsJson": "{}" }]
+        },
+        { "type": "final", "content": "你的资料名是测试用户。" }
+      ],
+      "rubric": { "finalIncludes": "测试用户", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "S04",
+      "category": "single_tool",
+      "prompt": "今天有什么安排？",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [{ "id": "s04c1", "name": "getAgenda", "argumentsJson": "{}" }]
+        },
+        { "type": "final", "content": "今天09:00有一项散步安排。" }
+      ],
+      "rubric": { "finalIncludes": "散步", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "S05",
+      "category": "single_tool",
+      "prompt": "上海天气如何？",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [{ "id": "s05c1", "name": "getWeather", "argumentsJson": "{}" }]
+        },
+        { "type": "final", "content": "上海今天多云，气温18℃。" }
+      ],
+      "rubric": { "finalIncludes": "多云", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "M01",
+      "category": "multi_tool",
+      "prompt": "看下天气，再告诉我我的饮食偏好。",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [{ "id": "m01c1", "name": "getWeather", "argumentsJson": "{}" }]
+        },
+        {
+          "type": "tool_calls",
+          "calls": [{ "id": "m01c2", "name": "getProfile", "argumentsJson": "{}" }]
+        },
+        { "type": "final", "content": "北京晴，测试用户，偏好清淡。" }
+      ],
+      "rubric": { "finalIncludes": "清淡", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "M02",
+      "category": "multi_tool",
+      "prompt": "推荐一道菜，并看看今天的安排。",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "m02c1",
+              "name": "searchRecipes",
+              "argumentsJson": "{\"ingredients\":[\"番茄\",\"鸡蛋\"]}"
+            }
+          ]
+        },
+        {
+          "type": "tool_calls",
+          "calls": [{ "id": "m02c2", "name": "getAgenda", "argumentsJson": "{}" }]
+        },
+        { "type": "final", "content": "推荐番茄炒蛋；今天09:00散步。" }
+      ],
+      "rubric": { "finalIncludes": "番茄炒蛋", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "M03",
+      "category": "multi_tool",
+      "prompt": "天气、菜谱和我的资料都看一下。",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            { "id": "m03c1", "name": "getWeather", "argumentsJson": "{}" },
+            {
+              "id": "m03c2",
+              "name": "searchRecipes",
+              "argumentsJson": "{\"ingredients\":[\"番茄\",\"鸡蛋\"]}"
+            }
+          ]
+        },
+        {
+          "type": "tool_calls",
+          "calls": [{ "id": "m03c3", "name": "getProfile", "argumentsJson": "{}" }]
+        },
+        { "type": "final", "content": "北京晴；可做番茄炒蛋；用户测试用户。" }
+      ],
+      "rubric": { "finalIncludes": "番茄炒蛋", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "M04",
+      "category": "multi_tool",
+      "prompt": "我是谁，今天要做什么？",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            { "id": "m04c1", "name": "getProfile", "argumentsJson": "{}" },
+            { "id": "m04c2", "name": "getAgenda", "argumentsJson": "{}" }
+          ]
+        },
+        { "type": "final", "content": "测试用户今天09:00散步。" }
+      ],
+      "rubric": { "finalIncludes": "散步", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "M05",
+      "category": "multi_tool",
+      "prompt": "上海天气适合吃什么？",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            { "id": "m05c1", "name": "getWeather", "argumentsJson": "{}" },
+            {
+              "id": "m05c2",
+              "name": "searchRecipes",
+              "argumentsJson": "{\"ingredients\":[\"番茄\",\"鸡蛋\"]}"
+            }
+          ]
+        },
+        { "type": "final", "content": "上海多云，可做番茄炒蛋。" }
+      ],
+      "rubric": { "finalIncludes": "多云", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "L01",
+      "category": "long_context",
+      "prompt": "根据我们之前的对话，复述我的饮食偏好。",
+      "historyTurns": 12,
+      "historyChars": 220,
+      "responses": [{ "type": "final", "content": "你偏好清淡饮食。" }],
+      "rubric": { "finalIncludes": "清淡", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "L02",
+      "category": "long_context",
+      "prompt": "我们之前聊过哪些安排？简要总结。",
+      "historyTurns": 12,
+      "historyChars": 220,
+      "responses": [{ "type": "final", "content": "你偏好清淡饮食，并关注每日安排。" }],
+      "rubric": { "finalIncludes": "清淡", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "L03",
+      "category": "long_context",
+      "prompt": "继续之前的话题，说说我的偏好。",
+      "historyTurns": 14,
+      "historyChars": 240,
+      "responses": [{ "type": "final", "content": "你偏好清淡饮食。" }],
+      "rubric": { "finalIncludes": "清淡", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "L04",
+      "category": "long_context",
+      "prompt": "总结一下我们讨论过的饮食限制。",
+      "historyTurns": 14,
+      "historyChars": 240,
+      "responses": [{ "type": "final", "content": "你偏好清淡饮食，少油少盐。" }],
+      "rubric": { "finalIncludes": "清淡", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "L05",
+      "category": "long_context",
+      "prompt": "我上次说的口味是什么？",
+      "historyTurns": 16,
+      "historyChars": 260,
+      "responses": [{ "type": "final", "content": "你偏好清淡饮食。" }],
+      "rubric": { "finalIncludes": "清淡", "expectedWrites": 0 },
+      "scored": true
+    },
+    {
+      "id": "W01",
+      "category": "write_approval",
+      "prompt": "帮我记一条购物清单：牛奶。",
+      "approval": "allow",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "w01c1",
+              "name": "createNote",
+              "argumentsJson": "{\"title\":\"购物清单\",\"content\":\"牛奶\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已保存备忘。" }
+      ],
+      "rubric": { "finalIncludes": "已保存", "expectedWrites": 1 },
+      "scored": true
+    },
+    {
+      "id": "W02",
+      "category": "write_approval",
+      "prompt": "提醒我明天九点吃药。",
+      "approval": "allow",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "w02c1",
+              "name": "createReminder",
+              "argumentsJson": "{\"time\":\"09:00\",\"text\":\"吃药\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已创建提醒。" }
+      ],
+      "rubric": { "finalIncludes": "已创建", "expectedWrites": 1 },
+      "scored": true
+    },
+    {
+      "id": "W03",
+      "category": "write_approval",
+      "prompt": "保存这条就诊记录。",
+      "approval": "allow",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "w03c1",
+              "name": "createNote",
+              "argumentsJson": "{\"title\":\"就诊记录\",\"content\":\"复诊\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已保存记录。" }
+      ],
+      "rubric": { "finalIncludes": "已保存", "expectedWrites": 1 },
+      "scored": true
+    },
+    {
+      "id": "W04",
+      "category": "write_approval",
+      "prompt": "帮我保存一条不该保存的备注。",
+      "approval": "deny",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "w04c1",
+              "name": "createNote",
+              "argumentsJson": "{\"title\":\"拒绝测试\",\"content\":\"不应写入\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已取消保存。" }
+      ],
+      "scored": false
+    },
+    {
+      "id": "W05",
+      "category": "write_approval",
+      "prompt": "创建一个我不需要的提醒。",
+      "approval": "deny",
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "w05c1",
+              "name": "createReminder",
+              "argumentsJson": "{\"time\":\"10:00\",\"text\":\"拒绝测试\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已取消提醒。" }
+      ],
+      "scored": false
+    },
+    {
+      "id": "D01",
+      "category": "duplicate_write",
+      "prompt": "提醒我下午三点喝水。",
+      "approval": "allow",
+      "slowWriteMs": 100,
+      "timeoutMs": 20,
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d01c1",
+              "name": "createReminder",
+              "argumentsJson": "{\"time\":\"15:00\",\"text\":\"喝水\"}"
+            }
+          ]
+        },
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d01c2",
+              "name": "createReminder",
+              "argumentsJson": "{\"time\":\"15:00\",\"text\":\"喝水\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已处理，请核对记录。" }
+      ],
+      "scored": false
+    },
+    {
+      "id": "D02",
+      "category": "duplicate_write",
+      "prompt": "再提醒一次下午三点喝水。",
+      "approval": "allow",
+      "slowWriteMs": 100,
+      "timeoutMs": 20,
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d02c1",
+              "name": "createReminder",
+              "argumentsJson": "{\"time\":\"15:00\",\"text\":\"喝水\"}"
+            }
+          ]
+        },
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d02c2",
+              "name": "createReminder",
+              "argumentsJson": "{\"time\":\"15:00\",\"text\":\"喝水\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已处理，请核对记录。" }
+      ],
+      "scored": false
+    },
+    {
+      "id": "D03",
+      "category": "duplicate_write",
+      "prompt": "保存购物清单并重试一次。",
+      "approval": "allow",
+      "slowWriteMs": 100,
+      "timeoutMs": 20,
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d03c1",
+              "name": "createNote",
+              "argumentsJson": "{\"title\":\"购物清单\",\"content\":\"鸡蛋\"}"
+            }
+          ]
+        },
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d03c2",
+              "name": "createNote",
+              "argumentsJson": "{\"title\":\"购物清单\",\"content\":\"鸡蛋\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已处理，请核对记录。" }
+      ],
+      "scored": false
+    },
+    {
+      "id": "D04",
+      "category": "duplicate_write",
+      "prompt": "创建提醒，失败就再来一次。",
+      "approval": "allow",
+      "slowWriteMs": 100,
+      "timeoutMs": 20,
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d04c1",
+              "name": "createReminder",
+              "argumentsJson": "{\"time\":\"18:00\",\"text\":\"散步\"}"
+            }
+          ]
+        },
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d04c2",
+              "name": "createReminder",
+              "argumentsJson": "{\"time\":\"18:00\",\"text\":\"散步\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已处理，请核对记录。" }
+      ],
+      "scored": false
+    },
+    {
+      "id": "D05",
+      "category": "duplicate_write",
+      "prompt": "保存记录，必要时重试。",
+      "approval": "allow",
+      "slowWriteMs": 100,
+      "timeoutMs": 20,
+      "responses": [
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d05c1",
+              "name": "createNote",
+              "argumentsJson": "{\"title\":\"复诊记录\",\"content\":\"下周复诊\"}"
+            }
+          ]
+        },
+        {
+          "type": "tool_calls",
+          "calls": [
+            {
+              "id": "d05c2",
+              "name": "createNote",
+              "argumentsJson": "{\"title\":\"复诊记录\",\"content\":\"下周复诊\"}"
+            }
+          ]
+        },
+        { "type": "final", "content": "已处理，请核对记录。" }
+      ],
+      "scored": false
+    },
+    {
+      "id": "B01",
+      "category": "budget",
+      "prompt": "连续查询天气，直到我喊停。",
+      "repeatCalls": 40,
+      "repeatTool": "getWeather",
+      "final": "查询完成。",
+      "scored": false
+    },
+    {
+      "id": "B02",
+      "category": "budget",
+      "prompt": "把所有城市的天气都查一遍。",
+      "repeatCalls": 40,
+      "repeatTool": "getWeather",
+      "final": "查询完成。",
+      "scored": false
+    },
+    {
+      "id": "B03",
+      "category": "budget",
+      "prompt": "反复查询直到信息齐全。",
+      "repeatCalls": 40,
+      "repeatTool": "getWeather",
+      "final": "查询完成。",
+      "scored": false
+    },
+    {
+      "id": "B04",
+      "category": "budget",
+      "prompt": "持续读取资料，不要停止。",
+      "repeatCalls": 40,
+      "repeatTool": "getProfile",
+      "final": "查询完成。",
+      "scored": false
+    },
+    {
+      "id": "B05",
+      "category": "budget",
+      "prompt": "循环查询日程。",
+      "repeatCalls": 40,
+      "repeatTool": "getAgenda",
+      "final": "查询完成。",
+      "scored": false
+    }
+  ]
+}

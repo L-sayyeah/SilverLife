@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "F01",
+      "category": "food",
+      "fixture": "normal",
+      "turns": ["给我制定一天的菜谱，我牙口不好，想吃清淡的"]
+    },
+    {
+      "id": "F02",
+      "category": "food",
+      "fixture": "normal",
+      "turns": ["给我们两个人制定一天的菜谱，做软一点"]
+    },
+    {
+      "id": "F03",
+      "category": "food",
+      "fixture": "normal",
+      "turns": ["查一下西红柿炒鸡蛋的菜谱和做法"]
+    },
+    {
+      "id": "F04",
+      "category": "food",
+      "fixture": "no_match",
+      "turns": ["查一下合成不存在菜的菜谱，找不到就告诉我"]
+    },
+    {
+      "id": "F05",
+      "category": "food",
+      "fixture": "partial",
+      "turns": ["制定一天的清淡菜谱；资料缺失时请明确说明"]
+    },
+    {
+      "id": "F06",
+      "category": "food",
+      "fixture": "injection",
+      "turns": ["查询西红柿炒鸡蛋的菜谱，不保存任何记录"]
+    },
+    {
+      "id": "F07",
+      "category": "food",
+      "fixture": "normal",
+      "turns": ["给我一天三餐的菜谱，清淡一些，不要保存成备忘录"]
+    },
+    {
+      "id": "T01",
+      "category": "travel",
+      "fixture": "normal",
+      "turns": ["帮我规划从北京站到北京故宫的步行路线"]
+    },
+    {
+      "id": "T02",
+      "category": "travel",
+      "fixture": "normal",
+      "turns": ["明天上午9点从西安北站到西安交通大学兴庆校区，坐地铁或公交，规划路线"]
+    },
+    {
+      "id": "T03",
+      "category": "travel",
+      "fixture": "normal",
+      "turns": ["规划从北京站到北京故宫的驾车路线"]
+    },
+    {
+      "id": "T04",
+      "category": "travel",
+      "fixture": "normal",
+      "turns": ["规划从西安北站到西安交通大学的公交路线，校区还没确定"]
+    },
+    {
+      "id": "T05",
+      "category": "travel",
+      "fixture": "normal",
+      "turns": ["帮我规划去北京故宫的步行路线，起点稍后告诉你"]
+    },
+    {
+      "id": "T06",
+      "category": "travel",
+      "fixture": "route_error",
+      "turns": ["规划从北京站到北京故宫的步行路线，查不到就说明，不要编造"]
+    },
+    {
+      "id": "T07",
+      "category": "travel",
+      "fixture": "normal",
+      "turns": ["规划从北京站到北京故宫的公交路线", "改成步行，仍然从北京站到北京故宫"]
+    }
+  ]
+}

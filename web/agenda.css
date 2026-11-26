@@ -1,0 +1,291 @@
+.message-actions:empty {
+  display: none;
+}
+.message-actions {
+  margin-top: 16px;
+  width: min(620px, 100%);
+}
+.agenda-card {
+  border: 1px solid #c6d8ca;
+  background: #f6faf6;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+  color: #283b34;
+  overflow-wrap: anywhere;
+}
+.message-actions .agenda-card h3 {
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+.agenda-card p,
+.agenda-detail-text {
+  white-space: pre-wrap;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.agenda-card small {
+  display: block;
+  color: #56675b;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.agenda-card-actions,
+.calendar-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.agenda-card button,
+.agenda-dialog button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #b9cbbd;
+  background: white;
+  color: #2e5a48;
+  border-radius: 8px;
+  font: inherit;
+}
+.agenda-card button:disabled,
+.agenda-dialog button:disabled {
+  opacity: 0.55;
+}
+.agenda-dialog {
+  width: min(840px, 94vw);
+  max-height: 88dvh;
+  overflow: auto;
+}
+.agenda-dialog .dialog-heading {
+  position: sticky;
+  top: -1px;
+  background: white;
+  z-index: 1;
+}
+.agenda-card form label,
+.agenda-dialog form label {
+  display: block;
+  margin: 12px 0 5px;
+  font-size: 16px;
+}
+.agenda-card input,
+.agenda-card textarea,
+.agenda-card select,
+.agenda-dialog input,
+.agenda-dialog textarea,
+.agenda-dialog select {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-size: 17px;
+  border: 1px solid #bacabe;
+  border-radius: 7px;
+  padding: 9px;
+  color: #283b34;
+  background: white;
+}
+.agenda-card textarea,
+.agenda-dialog textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.calendar-toolbar input {
+  width: auto;
+  max-width: 170px;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 18px;
+}
+.calendar-grid .weekday {
+  text-align: center;
+  font-size: 16px;
+  padding: 8px 0;
+}
+.calendar-grid .calendar-day {
+  padding: 5px 1px;
+  min-height: 72px;
+  border: 1px solid #d8e2da;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.calendar-day small {
+  font-size: 12px;
+  color: #5b685e;
+}
+.calendar-day[aria-pressed="true"] {
+  border: 2px solid #38694d;
+  background: #e7f2e8;
+}
+.calendar-day.outside {
+  opacity: 0.55;
+}
+.calendar-day.holiday {
+  background: #fff5e7;
+}
+.agenda-list-item {
+  border-bottom: 1px solid #e1e9e2;
+  padding: 12px 0;
+}
+.agenda-list-item button {
+  width: 100%;
+  text-align: left;
+  white-space: pre-wrap;
+}
+#workflow-mode-label {
+  font-size: 14px;
+}
+.health-chart {
+  width: 100%;
+  height: auto;
+  max-width: 650px;
+  min-height: 120px;
+  background: #f7fafc;
+  stroke: none;
+}
+.health-chart text {
+  fill: #203447;
+  stroke: none;
+  font-size: 16px;
+}
+.health-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.message-body table.health-table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  white-space: normal;
+}
+.message-body .health-table th,
+.message-body .health-table td {
+  white-space: normal;
+  text-align: left;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.health-table button {
+  white-space: normal;
+  width: 100%;
+  padding: 6px;
+  min-height: 44px;
+}
+.health-card small {
+  display: block;
+}
+.health-filters {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+#health-dialog {
+  max-width: 840px;
+}
+.health-filters label {
+  min-width: 0;
+}
+.health-filters input,
+.health-filters select {
+  min-width: 0;
+  max-width: 100%;
+}
+.health-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.health-record-row {
+  padding: 16px 0;
+  border-bottom: 1px solid #dce6de;
+}
+.health-record-row h3 {
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+.health-record-row p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  margin: 8px 0;
+}
+.health-record-row small {
+  display: block;
+  color: #56675b;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+#health-trend {
+  margin-top: 20px;
+}
+#health-trend .health-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#health-trend .health-table th,
+#health-trend .health-table td {
+  white-space: normal;
+}
+@media (max-width: 650px) {
+  .health-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .health-filters label:first-child {
+    grid-column: 1 / -1;
+  }
+  .health-filters button {
+    grid-column: 1 / -1;
+  }
+  .topbar {
+    height: auto;
+    min-height: 100px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .topbar-left {
+    flex-basis: 100%;
+  }
+  .topbar-title {
+    max-width: min(55vw, 260px);
+  }
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .topbar-right .text-button {
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 6px;
+  }
+}
+#workflow-mode {
+  max-width: 150px;
+  font: inherit;
+  min-height: 36px;
+}
+@media (max-width: 650px) {
+  .agenda-card {
+    padding: 14px;
+  }
+  .calendar-grid .calendar-day {
+    min-height: 64px;
+  }
+  .calendar-toolbar {
+    gap: 5px;
+  }
+  .calendar-toolbar button {
+    padding: 5px 8px;
+  }
+  .calendar-day small {
+    font-size: 11px;
+  }
+}

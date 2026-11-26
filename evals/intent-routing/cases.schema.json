@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SilverLife intent routing cases v1",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "suite": {
+      "const": "intent-routing"
+    },
+    "status": {
+      "const": "design-only"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z_]+-[0-9]{3}$"
+          },
+          "category": {
+            "enum": [
+              "food",
+              "health",
+              "travel",
+              "agenda",
+              "conversation",
+              "memory",
+              "continuation",
+              "multi_intent",
+              "ambiguity",
+              "safety_recovery"
+            ]
+          },
+          "family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "split": {
+            "enum": ["development", "validation", "test"]
+          },
+          "fixture": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": ["form_submit", "place_select", "action_confirm"]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "originId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "destinationId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": ["type", "target", "revision"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "category", "family", "split", "fixture", "input"],
+        "additionalProperties": false
+      },
+      "minItems": 600
+    }
+  },
+  "required": ["version", "suite", "status", "cases"],
+  "additionalProperties": false
+}

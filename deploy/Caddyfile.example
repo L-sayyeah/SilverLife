@@ -1,0 +1,5 @@
+# Set SILVERLIFE_DOMAIN in Caddy's service environment to your real public hostname.
+# WEB_PUBLIC_ORIGIN in SilverLife .env must be exactly https://that-hostname
+{$SILVERLIFE_DOMAIN} {
+    reverse_proxy 127.0.0.1:3210
+}

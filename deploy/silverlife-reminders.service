@@ -1,0 +1,19 @@
+[Unit]
+Description=SilverLife persistent reminder worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=silverlife
+WorkingDirectory=/opt/SilverLife
+ExecStart=/usr/bin/node dist/workers/reminders.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=70
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

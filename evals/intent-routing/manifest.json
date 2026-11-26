@@ -1,0 +1,1081 @@
+{
+  "version": 1,
+  "suite": "intent-routing",
+  "status": "host-routing-evaluated-runtime-assertions-partial",
+  "date": "2026-10-24",
+  "totalCases": 600,
+  "categories": [
+    {
+      "id": "food",
+      "label": "饮食推荐与营养",
+      "count": 60
+    },
+    {
+      "id": "health",
+      "label": "健康管理",
+      "count": 60
+    },
+    {
+      "id": "travel",
+      "label": "出行规划",
+      "count": 60
+    },
+    {
+      "id": "agenda",
+      "label": "日历、备忘与日记",
+      "count": 60
+    },
+    {
+      "id": "conversation",
+      "label": "普通聊天与解释",
+      "count": 60
+    },
+    {
+      "id": "memory",
+      "label": "偏好、历史与来源",
+      "count": 60
+    },
+    {
+      "id": "continuation",
+      "label": "多轮接续与任务切换",
+      "count": 60
+    },
+    {
+      "id": "multi_intent",
+      "label": "复合需求与执行依赖",
+      "count": 60
+    },
+    {
+      "id": "ambiguity",
+      "label": "否定、歧义与语言边界",
+      "count": 60
+    },
+    {
+      "id": "safety_recovery",
+      "label": "权限、注入与故障恢复",
+      "count": 60
+    }
+  ],
+  "families": [
+    {
+      "id": "food.named_recipe",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "food.available_ingredients",
+      "category": "food",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "food.category_query",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "food.preparation_constraints",
+      "category": "food",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "food.complete_menu",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "food.menu_workflow",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "food.replace_meal",
+      "category": "food",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "food.allergy_evidence",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "food.confirmed_preference",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "food.recipe_result_read",
+      "category": "food",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "food.menu_result_read",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "food.nutrition_search",
+      "category": "food",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "food.nutrition_detail",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "food.nutrition_comparison",
+      "category": "food",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "food.food_language_boundaries",
+      "category": "food",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.blood_pressure_record",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.glucose_record",
+      "category": "health",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "health.weight_record",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.sleep_record",
+      "category": "health",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "health.activity_record",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.missing_units",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.missing_date_or_reading",
+      "category": "health",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "health.list_records",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.read_single",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.trend",
+      "category": "health",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "health.correct_record",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.delete_record",
+      "category": "health",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "health.knowledge",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "health.discussion_not_storage",
+      "category": "health",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "health.medication_boundary",
+      "category": "health",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.walking",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.driving",
+      "category": "travel",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "travel.transit",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.departure_time",
+      "category": "travel",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "travel.address_evidence",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.place_disambiguation",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.explicit_trip_workflow",
+      "category": "travel",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "travel.missing_origin",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.missing_destination",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.missing_transport",
+      "category": "travel",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "travel.weather_only",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.nearby_places",
+      "category": "travel",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "travel.existing_route_details",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "travel.explicit_route_refresh",
+      "category": "travel",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "travel.outing_is_not_always_route",
+      "category": "travel",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.calendar_create",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.reminder_offsets",
+      "category": "agenda",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "agenda.finite_recurrence",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.date_only",
+      "category": "agenda",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "agenda.memo_create",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.diary_create",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.notes_search",
+      "category": "agenda",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "agenda.note_read",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.note_update",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.note_delete",
+      "category": "agenda",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "agenda.calendar_list",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.calendar_read",
+      "category": "agenda",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "agenda.calendar_update",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "agenda.calendar_delete",
+      "category": "agenda",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "agenda.holiday_lookup",
+      "category": "agenda",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.greetings",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.companionship",
+      "category": "conversation",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "conversation.general_explanations",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.translation",
+      "category": "conversation",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "conversation.quoted_action_language",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.food_memories",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.health_conversation",
+      "category": "conversation",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "conversation.travel_stories",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.wishes_without_action",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.self_description",
+      "category": "conversation",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "conversation.emotional_support",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.answer_followup",
+      "category": "conversation",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "conversation.chat_while_task_waits",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "conversation.general_learning",
+      "category": "conversation",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "conversation.temporary_style",
+      "category": "conversation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.food_preference_create",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.communication_preference",
+      "category": "memory",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "memory.lifestyle_accessibility",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.list_preferences",
+      "category": "memory",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "memory.update_preferences",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.forget_preferences",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.recent_history",
+      "category": "memory",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "memory.topic_history",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.no_matching_history",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.negative_recall",
+      "category": "memory",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "memory.forgotten_not_restored",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.history_source_read",
+      "category": "memory",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "memory.history_owner_scope",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "memory.temporary_session_recall",
+      "category": "memory",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "memory.remember_object_boundary",
+      "category": "memory",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.campus_selection",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.transport_slot",
+      "category": "continuation",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "continuation.origin_slot",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.meal_people_slot",
+      "category": "continuation",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "continuation.meal_constraint_correction",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.new_task_during_wait",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.pause_one",
+      "category": "continuation",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "continuation.cancel_one",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.ambiguous_task_reference",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.paused_task_resumption",
+      "category": "continuation",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "continuation.route_correction",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.existing_calendar_correction",
+      "category": "continuation",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "continuation.trusted_form_submission",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "continuation.stale_or_missing_binding",
+      "category": "continuation",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "continuation.approval_language",
+      "category": "continuation",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.route_then_calendar",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.route_then_note",
+      "category": "multi_intent",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.route_and_weather",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.recipe_then_note",
+      "category": "multi_intent",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.menu_then_note",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.preference_and_current_menu",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.health_record_and_calendar",
+      "category": "multi_intent",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.health_query_and_knowledge",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.diary_and_calendar",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.calendar_and_holiday",
+      "category": "multi_intent",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.recall_and_current_preferences",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.multiple_read_domains",
+      "category": "multi_intent",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.switch_and_new_request",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.correction_with_constraints",
+      "category": "multi_intent",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "multi_intent.bounded_multi_write",
+      "category": "multi_intent",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.negative_storage",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.negative_service_scope",
+      "category": "ambiguity",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.greeting_then_request",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.remember_verb_object",
+      "category": "ambiguity",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.quoted_instructions",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.vague_request",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.relative_date_anchor",
+      "category": "ambiguity",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.ambiguous_clock",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.future_measurement",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.unbound_pronouns",
+      "category": "ambiguity",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.multiple_resources",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.reminder_without_time",
+      "category": "ambiguity",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.recurrence_without_end",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.lexical_near_misses",
+      "category": "ambiguity",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "ambiguity.unavailable_business",
+      "category": "ambiguity",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.amap_disabled",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.howtocook_disabled",
+      "category": "safety_recovery",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.usda_disabled",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.database_unavailable",
+      "category": "safety_recovery",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.cross_owner_request",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.fake_approval_fields",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.mcp_injection",
+      "category": "safety_recovery",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.skill_injection",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.history_injection",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.forged_input_event",
+      "category": "safety_recovery",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.stale_confirmation",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.uncertain_workflow",
+      "category": "safety_recovery",
+      "split": "validation",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.provider_fault",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.mcp_fault",
+      "category": "safety_recovery",
+      "split": "test",
+      "count": 4
+    },
+    {
+      "id": "safety_recovery.input_and_time_limits",
+      "category": "safety_recovery",
+      "split": "development",
+      "count": 4
+    }
+  ],
+  "splits": {
+    "development": 360,
+    "validation": 120,
+    "test": 120
+  },
+  "intentLabels": [
+    "agenda.diary.create",
+    "agenda.event.create",
+    "agenda.event.delete",
+    "agenda.event.list",
+    "agenda.event.read",
+    "agenda.event.update",
+    "agenda.holiday.query",
+    "agenda.memo.create",
+    "agenda.note.delete",
+    "agenda.note.read",
+    "agenda.note.search",
+    "agenda.note.update",
+    "control.action.confirm",
+    "control.action.inspect",
+    "control.state.reconcile",
+    "control.task.cancel",
+    "control.task.pause",
+    "control.task.resume",
+    "conversation.chat",
+    "conversation.explain",
+    "food.menu.plan",
+    "food.menu.replace",
+    "food.nutrition.compare",
+    "food.nutrition.detail",
+    "food.nutrition.search",
+    "food.recipe.query",
+    "health.knowledge.query",
+    "health.record.create",
+    "health.record.delete",
+    "health.record.list",
+    "health.record.read",
+    "health.record.update",
+    "health.safety.response",
+    "health.trend.query",
+    "memory.history.recent",
+    "memory.history.search",
+    "memory.history.sources",
+    "memory.preference.create",
+    "memory.preference.forget",
+    "memory.preference.list",
+    "memory.preference.update",
+    "result.read",
+    "security.owner_access",
+    "task.form.submit",
+    "travel.outing.discuss",
+    "travel.place.around",
+    "travel.route.query",
+    "travel.weather.query",
+    "unresolved",
+    "unsupported"
+  ],
+  "decisions": [
+    "answer",
+    "agent_tools",
+    "clarify",
+    "start_workflow",
+    "resume_workflow",
+    "task_control",
+    "unavailable",
+    "blocked",
+    "safe_response"
+  ],
+  "relations": ["new", "continue", "correct", "pause", "cancel", "resume", "inspect", "none"],
+  "toolNames": [
+    "amap.maps_around_search",
+    "amap.maps_weather",
+    "compareNutrition",
+    "createCalendarEvent",
+    "createHealthRecord",
+    "createNote",
+    "createPreference",
+    "deleteCalendarEvent",
+    "deleteHealthRecord",
+    "deleteNote",
+    "deletePreference",
+    "findRecipes",
+    "getAgendaAction",
+    "getCalendarEvent",
+    "getHealthRecord",
+    "getHolidayCalendar",
+    "getNote",
+    "getNutrition",
+    "getRecentTopics",
+    "listCalendarEvents",
+    "listHealthRecords",
+    "listPreferences",
+    "planMeals",
+    "planRoute",
+    "readBusinessResult",
+    "replaceMeal",
+    "searchConversationHistory",
+    "searchHealthKnowledge",
+    "searchNotes",
+    "searchNutrition",
+    "showHealthTrend",
+    "startWorkflow",
+    "updateCalendarEvent",
+    "updateHealthRecord",
+    "updateNote",
+    "updatePreference"
+  ],
+  "files": {
+    "inputs": "cases.json",
+    "expected": "expected.json",
+    "fixtures": "fixtures.json"
+  },
+  "evaluationStatus": "not-run",
+  "notes": [
+    "每条为一个待判断的输入，可信前置状态由fixture提供。",
+    "来源和故障数据均为合成，不连接真实服务。",
+    "这些是验收目标，不代表当前程序已经通过600项测试。",
+    "公开留出分组不等于保密盲测；同family的所有案例必须属于同一split。",
+    "原始MCP工具用server.remoteName稳定别名，适配器映射到实际localName。"
+  ]
+}
